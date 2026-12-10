@@ -7,8 +7,7 @@ time on a photo of your own thing, and the next step opens only when a photo pro
 last one was done. OpenCV 5 checks every evidence photo **before** any model sees it —
 and what it finds changes what the system does next.
 
-Entry to the **OpenCV AI Competition 2026, powered by AWS**. Live on AWS App Runner:
-**<https://utgfmpcgxf.us-east-1.awsapprunner.com>** · technical report:
+Entry to the **OpenCV AI Competition 2026, powered by AWS**. Live demo closed after the competition (Dec 2026); run locally — see below ([Run it](#run-it)) · technical report:
 [`docs/REPORT.md`](docs/REPORT.md) (PDF: [`docs/report/StepSpotter-OpenCV26-report.pdf`](docs/report/StepSpotter-OpenCV26-report.pdf))
 · video (3:33): <https://youtu.be/i219UI-TS5Y>
 
@@ -52,7 +51,7 @@ Policy and every threshold: [`docs/PERCEPTION.md`](docs/PERCEPTION.md).
 
 ## For judges
 
-1. Open <https://utgfmpcgxf.us-east-1.awsapprunner.com> (phone or desktop).
+1. Live demo closed after the competition (Dec 2026); run locally — see below ([Run it](#run-it)); then open <http://localhost:8137> (phone or desktop).
 2. Press **"For judges: the OpenCV checks, no model"**. Four buttons run real jobs
    through the real gate on photos shipped in the repo; the model is never called:
    - *Blurry photo* → `retake` with one instruction, gate refuses.
@@ -66,7 +65,7 @@ Policy and every threshold: [`docs/PERCEPTION.md`](docs/PERCEPTION.md).
    match lines and the change heatmap.
 4. For a full job with the model: **Try a demo job**, then *Send the wrong photo* and
    *Send the right photo*.
-5. **Agent mode** — <https://utgfmpcgxf.us-east-1.awsapprunner.com/agent>: here the
+5. **Agent mode** — Live demo closed after the competition (Dec 2026); run locally — see below ([Run it](#run-it)); then `/agent` on the local app: here the
    Strands Guide agent decides which tools to call. Send a task with a photo
    (`src/stepspotter/web/demo_photos/02-panel-inside.jpg` works), then a blurred photo
    (`data/demo/agentic-opencv/photos/02-panel-inside-blurred-sigma4.jpg`), one of another
