@@ -15,7 +15,7 @@ Entry to the **OpenCV AI Competition 2026, powered by AWS**. Live demo closed af
 
 | claim | proof | what you will see |
 |---|---|---|
-| OpenCV 5 runs on AWS and decides before any model | live app → **For judges: the OpenCV checks, no model** → *Blurry photo* | decision `retake`, the time in ms, "no model call needed", the gate refusing to move on |
+| OpenCV 5 runs on AWS and decides before any model | the app run locally ([Run it](#run-it)) → **For judges: the OpenCV checks, no model** → *Blurry photo* | decision `retake`, the time in ms, "no model call needed", the gate refusing to move on |
 | OpenCV's output changes the next call | [`tests/test_perception_gate.py`](tests/test_perception_gate.py) (offline, the model replaced by a recorder) | one test per decision: no model call, one-photo check, two-photo check, `cancel_tool`, `interrupt` |
 | The real agent acts on it | [`data/demo/agentic-opencv/transcript.md`](data/demo/agentic-opencv/transcript.md) (live Bedrock run) | `retake` in 44 ms with no model call; another room goes to the two-photo check and fails; 52 matched points → pass → `advance_step` allowed; a skip attempt cancelled by the gate |
 | More bad photos stopped, for less | [`docs/EVAL.md`](docs/EVAL.md) § Headline · [`eval/results/compare.json`](eval/results/compare.json) | 50 test cases: 30 of 33 bad photos refused (the model on one photo: 11); 4 of 17 good ones refused (model: 3); $0.89 per 100 checks (model: $1.27) |
@@ -74,10 +74,9 @@ Policy and every threshold: [`docs/PERCEPTION.md`](docs/PERCEPTION.md).
    and pictures for the photo, and any gate refusal. A recorded run of exactly that, with
    the full trace, is in [`data/demo/agentic-opencv/`](data/demo/agentic-opencv/transcript.md).
 
-The service is capped per day for everyone together — 6 jobs, 30 photo checks (the four
-judge buttons count as photo checks) and 60 agent turns — to keep it inside its budget. If the page says the demo
-"has run its … for today", everything below runs offline. Exact steps and expected results:
-[`docs/SUBMISSION.md`](docs/SUBMISSION.md) § Testing instructions.
+Live demo closed after the competition (Dec 2026); run locally — see below ([Run it](#run-it)).
+While it ran, it was capped per day for everyone together (6 jobs, 30 photo checks, 60 agent
+turns). Exact steps and expected results: [`docs/SUBMISSION.md`](docs/SUBMISSION.md) § Testing instructions.
 
 <p>
 <img src="docs/screens/phone-judge-retake.png" width="250" alt="A blurred photo refused by OpenCV in 312 ms with one instruction, no model call; the gate refuses to move on">
